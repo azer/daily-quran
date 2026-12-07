@@ -1,6 +1,8 @@
-# kuran-oku
+# daily-quran
 
-A Quran reader that looks and behaves like a Kindle e-ink screen: paginated, grayscale, no animations.
+A reading from the Quran for each day of the Hijri year, in a reader that looks and behaves like a Kindle e-ink screen: paginated, grayscale, no animations.
+
+Running at [dailyquran.run](https://dailyquran.run).
 
 ## Run
 
