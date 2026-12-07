@@ -159,6 +159,44 @@ function fetchSurah(n: number): Promise<SurahText> {
   return p
 }
 
+// ---------- bookmarks ----------
+// A bookmark is an ayah. The ribbon in the top bar is lit on the page that ayah starts on.
+
+const RIBBON = '<svg viewBox="0 0 24 24"><path d="M7 3.5h10v17l-5-4.2-5 4.2z"/></svg>'
+let bookmarks: { surah: number; ayah: number }[] = load('bookmarks', { list: [] as { surah: number; ayah: number }[] }).list
+
+/** Bookmarks on the page being shown. On a page where no ayah starts, the next ayah counts. */
+function bookmarksHere() {
+  const next = items[Math.max(ayahPages.indexOf(page), ayahPages.findLastIndex((start) => start < page), 0)]
+  return bookmarks.filter((b) => {
+    const i = items.findIndex(([s, a]) => s === b.surah && a === b.ayah)
+    return i >= 0 && (ayahPages[i] === page || (!ayahPages.includes(page) && next && items[i] === next))
+  })
+}
+
+function renderBookmark() {
+  const on = bookmarksHere().length > 0
+  const button = $('btn-mark')
+  button.innerHTML = RIBBON
+  button.setAttribute('aria-pressed', String(on))
+  button.ariaLabel = on ? t().unbookmark : t().bookmark
+}
+
+function toggleBookmark() {
+  const here = bookmarksHere()
+  if (here.length) bookmarks = bookmarks.filter((b) => !here.includes(b))
+  else {
+    // the first ayah that starts on this page, or else the one running over onto it
+    let i = ayahPages.indexOf(page)
+    if (i < 0) i = Math.max(ayahPages.findLastIndex((start) => start < page), 0)
+    const [surah, ayah] = items[i]
+    bookmarks.push({ surah, ayah })
+    bookmarks.sort((a, b) => a.surah - b.surah || a.ayah - b.ayah)
+  }
+  save('bookmarks', { list: bookmarks })
+  renderBookmark()
+}
+
 // ---------- the Hijri year ----------
 // The plan has one reading per day of the Hijri year, starting on 1 Muharram. Dates come from the
 // browser's Umm al-Qura calendar, which can be a day off from a local calendar.
@@ -355,6 +393,7 @@ function showPage(p: number, turned = true) {
   // a day's reading stops at its own first and last page
   btnPrev.disabled = (day > 0 || surah === 1) && page === 0
   btnNext.disabled = (day > 0 || surah === 114) && page === pageCount - 1
+  renderBookmark()
   renderAudio()
 }
 
@@ -422,12 +461,22 @@ function renderToc() {
   const [s1, a1, s2, a2] = plan[today - 1]
   const span = `${surahName(s1)} ${s1}:${a1} – ${s2 === s1 ? '' : `${surahName(s2)} ${s2}:`}${a2}`
   const saved = load<Position | null>('position', null)
-  const entry = (href: string, title: string, sub: string) =>
-    `<li><a href="${href}"><span class="num">›</span><span class="name">${esc(title)}<small>${esc(sub)}</small></span></a></li>`
+  const entry = (href: string, title: string, sub: string, mark = '›') =>
+    `<li><a href="${href}"><span class="num">${mark}</span><span class="name">${esc(title)}<small>${esc(sub)}</small></span></a></li>`
   toc.innerHTML =
     `<header><b>${t().contents}</b><button aria-label="${t().close}">✕</button></header><ol>` +
     entry('#/', t().today, `${t().dayOf(today, plan.length)} · ${span}`) +
     (saved ? entry(`#/${saved.surah}/${saved.ayah}`, t().continueReading, `${surahName(saved.surah)} ${saved.surah}:${Math.max(saved.ayah, 1)}`) : '') +
+    bookmarks
+      .map((b) =>
+        entry(
+          `#/${b.surah}/${b.ayah}`,
+          `${surahName(b.surah)} ${b.surah}:${b.ayah}`,
+          `${t().bookmarked} · ${t().mushafPage(countUpTo(structure.pages, b.surah, b.ayah), countUpTo(structure.juzs, b.surah, b.ayah))}`,
+          RIBBON,
+        ),
+      )
+      .join('') +
     surahs
       .map((s) => {
         const sub = [prefs.lang === 'en' ? s.meaningEn : '', `${s.ayahCount} ${t().ayahs}`].filter(Boolean)
@@ -602,6 +651,7 @@ $('btn-aa').addEventListener('click', () => {
   veil.classList.remove('dim')
   syncPanel()
 })
+$('btn-mark').addEventListener('click', toggleBookmark)
 $('btn-toc').addEventListener('click', openToc)
 $('bar-title').addEventListener('click', openToc)
 veil.addEventListener('click', closeMenus)
