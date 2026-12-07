@@ -1,0 +1,259 @@
+<!doctype html>
+<!-- Dev tool, not part of the reader: audition Turkish reciters on Ayat al-Kursi and narrow them
+     down by ear. Streams from the Internet Archive. Open /reciters.html while `npm run dev` is running. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Pick a reciter</title>
+    <style>
+      :root { --bg: #e9e7df; --fg: #1b1b1b; --muted: #5d5c56; --rule: #c4c2b8; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0c0c0c; --fg: #c8c8c4; --muted: #8b8b87; --rule: #2d2d2c; } }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 16px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 2rem 1.2rem; }
+      main { width: 100%; max-width: 34rem; }
+      .meta { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+      .card { border: 1px solid var(--fg); border-radius: 4px; padding: 2.2rem 1.4rem 1.6rem; margin: .8rem 0 1rem; text-align: center; }
+      h1 { font: 600 1.9rem/1.2 Georgia, serif; margin: 0 0 .4rem; text-wrap: balance; }
+      .sub { color: var(--muted); font-size: .8rem; min-height: 1.2em; }
+      .bar { height: 2px; background: var(--rule); margin: 1.8rem 0 .4rem; cursor: pointer; padding: 0; position: relative; }
+      .bar::before { content: ""; position: absolute; inset: -.7rem 0; }
+      .bar i { display: block; height: 100%; width: 0; background: var(--fg); }
+      .time { display: flex; justify-content: space-between; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+      button { font: inherit; color: inherit; background: none; border: 1px solid var(--fg); border-radius: 4px; height: 3.4rem; cursor: pointer; }
+      button small { display: block; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+      button.keep { background: var(--fg); color: var(--bg); font-weight: 700; }
+      button.keep small { color: inherit; opacity: .7; }
+      button.plain { border: 0; height: 2.4rem; font-size: .8rem; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+      .hint { text-align: center; font-size: .75rem; color: var(--muted); margin: .9rem 0 0; }
+      h2 { font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 .4rem; border-bottom: 1px solid var(--fg); padding-bottom: .4rem; }
+      ol { margin: 0; padding: 0; list-style: none; }
+      li span { color: var(--muted); font-size: .75rem; text-align: right; }
+      li { padding: .45rem 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 1rem; }
+      li button { border: 0; height: auto; font-size: .75rem; color: var(--muted); text-decoration: underline; }
+      li a { color: inherit; }
+      .row { display: flex; justify-content: space-between; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="meta"><span id="round"></span><span id="left"></span></div>
+      <div class="card">
+        <h1 id="name"></h1>
+        <div class="sub" id="sub"></div>
+        <div class="bar" id="bar"><i id="fill"></i></div>
+        <div class="time"><span id="now">0:00</span><span id="dur"></span></div>
+      </div>
+      <div class="keys" id="keys">
+        <button id="b-remove">✕ Remove<small>Delete</small></button>
+        <button id="b-prev">‹ Previous<small>←</small></button>
+        <button id="b-next">Next ›<small>→</small></button>
+        <button id="b-keep" class="keep">♥ Keep<small>Space</small></button>
+      </div>
+      <button id="b-round" class="keep" style="width: 100%" hidden></button>
+      <p class="hint" id="hint"></p>
+
+      <h2 id="kept-title"></h2>
+      <ol id="kept"></ol>
+      <div class="row">
+        <button class="plain" id="b-copy">Copy kept list</button>
+        <button class="plain" id="b-reset">Start over</button>
+      </div>
+    </main>
+
+    <script type="module">
+      // Turkish reciters who have recorded the complete Quran. Each entry points at one of their
+      // full recordings on the Internet Archive; `start` and `end` (seconds) bracket Ayat al-Kursi
+      // (2:255) inside it, located by speech recognition. [ and ] nudge the window if one is off.
+      const IA = 'https://archive.org/download/'
+      const RECITERS = [
+        { name: 'İshak Danış', url: IA + 'ishakdanishatim/ishakdaniscuz03.mp3', start: 109.2, end: 179.0, info: 'from his hatim, juz 3 · 128 kbps' },
+        { name: 'Davut Kaya', url: IA + 'davutkayahatim/002Bakara.mp3', start: 4544.1, end: 4586.4, info: 'from his hatim, Bakara · 192 kbps' },
+        { name: 'Bünyamin Topçuoğlu', url: IA + 'bunyamintopcuogluhatim/Mukabele%2003.C%C3%BCz%20-%20TRT%20D%C4%B0YANET%20%28256kbit%29.mp3', start: 128.4, end: 188.5, info: 'TRT Diyanet mukabele, juz 3 · broadcast recording' },
+        { name: 'Fatih Çollak', url: IA + 'fatihcollakhatim/03cuz.f.c.mp3', start: 103.4, end: 167.4, info: 'from his hatim, juz 3 · low-bitrate copy (64 kbps)' },
+        { name: 'İlhan Tok', url: IA + 'iLHAN_TOK/03.CUZ.mp3', start: 89.9, end: 140.5, info: 'from his hatim, juz 3 · 128 kbps' },
+        { name: 'Mehmet Emin Ay', url: IA + 'Mehmet-Emin-Ay-Hatim/Mehmet-Emin-Ay-cuz03.mp3', start: 96.8, end: 148.3, info: 'from his hatim, juz 3 · low-bitrate copy' },
+        { name: 'İsmail Biçer', url: IA + 'ismailbicerhatim/03.mp3', start: 85.5, end: 140.2, info: 'from his hatim, juz 3 · older recording' },
+      ].map((r) => ({ ...r, id: r.url }))
+      const BY_ID = new Map(RECITERS.map((r) => [r.id, r]))
+      const KEY = 'kuran-oku:reciter-picker:kursi'
+      const $ = (id) => document.getElementById(id)
+
+      // deck: reciters in this round. kept/removed: this round's verdicts. Anything in the deck
+      // without a verdict is still waiting. A new round starts from the kept ones.
+      const fresh = () => ({ round: 1, deck: RECITERS.map((r) => r.id), kept: [], removed: [], current: RECITERS[0].id, history: [], nudge: {} })
+      let state = fresh()
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY))
+        if (saved?.deck?.every((id) => BY_ID.has(id))) state = { ...state, ...saved }
+      } catch {}
+      const save = () => localStorage.setItem(KEY, JSON.stringify(state))
+      const waiting = () => state.deck.filter((id) => !state.kept.includes(id) && !state.removed.includes(id))
+      const startOf = (r) => Math.max(0, r.start + (state.nudge[r.id] ?? 0))
+      const lengthOf = (r) => r.end - r.start
+
+      // One player per reciter, each already parked at the start of the ayah, so switching is instant.
+      const players = new Map()
+      for (const r of RECITERS) {
+        const a = new Audio()
+        a.preload = 'auto'
+        a.src = r.url
+        a.addEventListener('loadedmetadata', () => (a.currentTime = startOf(r)), { once: true })
+        a.addEventListener('timeupdate', () => {
+          if (a.currentTime >= startOf(r) + lengthOf(r)) a.currentTime = startOf(r) // loop the ayah
+          if (r.id === state.current) progress()
+        })
+        a.addEventListener('error', () => { if (r.id === state.current) $('sub').textContent = 'Could not load this recording. Press → to skip or Delete to remove.' })
+        players.set(r.id, a)
+      }
+      const current = () => players.get(state.current)
+      let started = false
+
+      /** How far through the ayah the current reciter is, 0–1. */
+      const place = () => {
+        const r = BY_ID.get(state.current)
+        return Math.min(1, Math.max(0, (current().currentTime - startOf(r)) / lengthOf(r))) || 0
+      }
+
+      /** Switch reciter, staying at the same point in the ayah. Nothing switches by itself. */
+      function play(id, at = place()) {
+        current().pause()
+        state.current = id
+        save()
+        const r = BY_ID.get(id)
+        const a = players.get(id)
+        const seek = () => (a.currentTime = startOf(r) + at * lengthOf(r))
+        a.readyState ? seek() : a.addEventListener('loadedmetadata', seek, { once: true })
+        if (started) a.play().catch(() => {})
+        render()
+      }
+
+      function move(dir) {
+        const list = waiting()
+        if (!list.length) return
+        const i = list.indexOf(state.current)
+        play(list[(i + dir + list.length) % list.length])
+      }
+
+      function judge(verdict) {
+        const list = waiting()
+        const i = list.indexOf(state.current)
+        if (i < 0) return
+        const at = place()
+        state[verdict].push(state.current)
+        state.history.push(state.current)
+        const rest = waiting()
+        if (rest.length) play(rest[i % rest.length], at)
+        else { current().pause(); save(); render() }
+      }
+
+      function undo() {
+        const id = state.history.pop()
+        if (!id) return
+        state.kept = state.kept.filter((x) => x !== id)
+        state.removed = state.removed.filter((x) => x !== id)
+        play(id)
+      }
+
+      function nextRound() {
+        if (waiting().length || state.kept.length < 2) return
+        state = { ...state, round: state.round + 1, deck: state.kept, kept: [], removed: [], history: [] }
+        play(state.deck[0], 0)
+      }
+
+      /** Shift where this reciter's ayah window sits, for when the detected start is off. */
+      function nudge(by) {
+        const r = BY_ID.get(state.current)
+        state.nudge[r.id] = (state.nudge[r.id] ?? 0) + by
+        save()
+        current().currentTime = startOf(r)
+      }
+
+      const clock = (s) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '')
+
+      function progress() {
+        const r = BY_ID.get(state.current)
+        $('fill').style.width = `${place() * 100}%`
+        $('now').textContent = clock(place() * lengthOf(r))
+        $('dur').textContent = clock(lengthOf(r))
+      }
+
+      function render() {
+        const list = waiting()
+        const done = !list.length
+        const r = BY_ID.get(state.current)
+        $('round').textContent = `Round ${state.round}`
+        $('left').textContent = done ? 'Round finished' : `${list.indexOf(state.current) + 1} of ${list.length} left · ${state.kept.length} kept`
+        $('keys').hidden = done
+        $('b-round').hidden = !(done && state.kept.length > 1)
+        $('b-round').innerHTML = `Listen again to the ${state.kept.length} you kept<small>Enter</small>`
+        if (done) {
+          $('name').textContent = state.kept.length === 1 ? BY_ID.get(state.kept[0]).name : state.kept.length ? `${state.kept.length} reciters kept` : 'None kept'
+          $('sub').textContent = state.kept.length === 1 ? 'Your pick' : state.kept.length ? 'Go another round to narrow them down, or stop here.' : 'Press U to undo, or start over.'
+        } else {
+          $('name').textContent = r.name
+          $('sub').textContent = `Ayat al-Kursi · ${r.info}`
+          progress()
+        }
+        $('hint').textContent = !started && !done ? 'Press any key or click to start listening' : 'Space keep · Delete remove · ← → switch · P pause · R restart ayah · U undo · [ ] shift start'
+        $('kept-title').textContent = `Kept this round (${state.kept.length})`
+        $('kept').innerHTML = state.kept.map((id) => `<li><a href="${BY_ID.get(id).url}" target="_blank" rel="noopener">${BY_ID.get(id).name}</a><span>${BY_ID.get(id).info}</span></li>`).join('')
+      }
+
+      $('bar').addEventListener('click', (e) => {
+        const r = BY_ID.get(state.current)
+        current().currentTime = startOf(r) + (e.offsetX / $('bar').clientWidth) * lengthOf(r)
+      })
+
+      function start() {
+        if (started) return false
+        started = true
+        if (waiting().length) current().play().catch(() => {})
+        render()
+        return true
+      }
+
+      const actions = {
+        ' ': () => judge('kept'),
+        Delete: () => judge('removed'),
+        Backspace: () => judge('removed'),
+        ArrowRight: () => move(1),
+        ArrowLeft: () => move(-1),
+        Enter: nextRound,
+        p: () => (current().paused ? current().play() : current().pause()),
+        r: () => (current().currentTime = startOf(BY_ID.get(state.current))),
+        u: undo,
+        '[': () => nudge(-2),
+        ']': () => nudge(2),
+      }
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return
+        const act = actions[e.key] ?? actions[e.key.toLowerCase()]
+        if (!act) return
+        e.preventDefault()
+        if (start()) return // the first key press only starts playback; it is not a verdict
+        act()
+      })
+      for (const [id, key] of [['b-keep', ' '], ['b-remove', 'Delete'], ['b-next', 'ArrowRight'], ['b-prev', 'ArrowLeft'], ['b-round', 'Enter']]) {
+        $(id).addEventListener('click', (e) => { e.currentTarget.blur(); if (!start()) actions[key]() })
+      }
+      $('b-copy').addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText(state.kept.map((id) => BY_ID.get(id).name).join('\n'))
+        e.target.textContent = 'Copied'
+        setTimeout(() => (e.target.textContent = 'Copy kept list'), 1200)
+      })
+      $('b-reset').addEventListener('click', () => {
+        if (!confirm('Forget all choices and start again with every reciter?')) return
+        current().pause()
+        state = { ...fresh(), nudge: state.nudge }
+        play(state.current, 0)
+      })
+
+      if (waiting().length && !waiting().includes(state.current)) state.current = waiting()[0]
+      render()
+    </script>
+  </body>
+</html>

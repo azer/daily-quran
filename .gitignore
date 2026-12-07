@@ -1,0 +1,10 @@
+node_modules
+dist
+.cache
+# generated from data/ by scripts/build-data.mjs
+public/quran
+.DS_Store
+.playwright-mcp
+# local recitations (large) and their generated index
+public/audio
+public/intros
