@@ -24,7 +24,8 @@ Needs Node 18+. (Vite is pinned to v6 because v7+ requires Node 20.19 / 22.12.)
 | `en.transliteration.json` | Latin-letter transliteration for readers who can't read Arabic script |
 | `en.sahih.json` | English translation, Saheeh International |
 | `tr.diyanet.json` | Turkish translation, Diyanet İşleri |
-| `surahs.json` | Surah names (Arabic, English, Turkish), meaning, revelation place, ayah count |
+| `de.bubenheim.json` | German translation, Bubenheim & Elyas |
+| `surahs.json` | Surah names (Arabic, English, Turkish), meaning (English, German), revelation place, ayah count |
 
 Each edition file is `{ edition, surahs: [{ number, ayahs: [text, ...] }] }`; ayah `n` is `ayahs[n - 1]`.
 
@@ -48,7 +49,7 @@ a row jumps there), and a bar per day of the month showing how long each reading
 passage starts on the second page. The last page links to the day before and after and charts the
 length of every reading in the year; tapping a bar opens that day.
 
-The intros (`data/intros.json`, in English, Turkish and Arabic) name the subject of the passage
+The intros (`data/intros.json`, in English, Turkish, German and Arabic) name the subject of the passage
 and nothing more. They are shown in the interface language, or in Arabic when the Arabic text is
 the only one shown.
 
@@ -59,7 +60,7 @@ allow, and so a day rarely runs from the middle of one surah into another.
 
 ## First visit
 
-The first time the app opens it asks for a language: English, Türkçe, or both. That sets the
+The first time the app opens it asks for a language: English, Türkçe, Deutsch, or Türkçe + English. That sets the
 interface language and which translation is shown beside the Arabic and its transliteration. The
 choice is saved with the other settings and can be changed any time under **Aa → Page**.
 
@@ -68,7 +69,7 @@ choice is saved with the other settings and can be changed any time under **Aa �
 - **Turn pages**: swipe on touch screens; arrow buttons (bottom corners on phones, beside the page on wide screens); arrow keys, space, PageUp/PageDown; mouse wheel or trackpad. Tapping or clicking the page never turns it, so text is always free to select.
 - **Select text**: selection shows a bar in place of the status line with the verse reference, Copy (text plus citation) and Share.
 - **☰ / title**: contents drawer: Daily Quran, the place you last read in a surah, your bookmarks, then all 114 surahs.
-- **Aa**: bottom sheet on phones, popover on wide screens; changes apply live to the page behind it. *Font* tab: typeface and size for the translation text, typeface and size for the Arabic. *Page* tab: which texts to show (Arabic, transliteration, Turkish, English, in that order), line spacing, theme (Paper, White, Dark), interface language.
+- **Aa**: bottom sheet on phones, popover on wide screens; changes apply live to the page behind it. *Font* tab: typeface and size for the translation text, typeface and size for the Arabic. *Page* tab: which texts to show (Arabic, transliteration, Turkish, German, English, in that order), line spacing, theme (Paper, White, Dark), interface language.
 - **Bookmarks**: the ribbon in the top bar bookmarks the page (the first ayah that starts on it) and is filled on bookmarked pages; tap again to remove. Bookmarks are listed with surah, ayah, mushaf page and juz at the top of the contents drawer, above the surah list.
 - **Position** is remembered, and the URL is always a link to the current place: `#/2/255` is surah 2, ayah 255.
 
@@ -120,7 +121,7 @@ The chrome (top bar, drawer, settings, selection-safe swipe handling) follows th
 
 - `src/main.ts` – routing, pagination, settings, input
 - `src/style.css` – the e-ink look
-- `src/strings.ts` – UI text (English, Turkish)
+- `src/strings.ts` – UI text (English, Turkish, German)
 - `src/reciters.ts` – recitations
 - `scripts/` – data download, per-surah split, the 365-day plan
 

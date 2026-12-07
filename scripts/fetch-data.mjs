@@ -1,4 +1,4 @@
-// Downloads the four Quran editions from api.alquran.cloud and writes
+// Downloads the five Quran editions from api.alquran.cloud and writes
 // normalized JSON into data/. Raw responses are cached in .cache/raw.
 //
 //   node scripts/fetch-data.mjs          use cache when present
@@ -19,6 +19,7 @@ const EDITIONS = [
   { id: 'en.transliteration', file: 'en.transliteration', language: 'en', direction: 'ltr', type: 'transliteration', name: 'English transliteration' },
   { id: 'en.sahih', file: 'en.sahih', language: 'en', direction: 'ltr', type: 'translation', name: 'Saheeh International' },
   { id: 'tr.diyanet', file: 'tr.diyanet', language: 'tr', direction: 'ltr', type: 'translation', name: 'Diyanet İşleri' },
+  { id: 'de.bubenheim', file: 'de.bubenheim', language: 'de', direction: 'ltr', type: 'translation', name: 'Bubenheim & Elyas' },
 ]
 
 const TURKISH_NAMES = [
@@ -34,6 +35,22 @@ const TURKISH_NAMES = [
   'Şems', 'Leyl', 'Duha', 'İnşirah', 'Tin', 'Alak', 'Kadir', 'Beyyine', 'Zilzal', 'Adiyat',
   'Karia', 'Tekasür', 'Asr', 'Hümeze', 'Fil', 'Kureyş', 'Maun', 'Kevser', 'Kafirun', 'Nasr',
   'Tebbet', 'İhlas', 'Felak', 'Nas',
+]
+
+// What each surah's name means, in German.
+const GERMAN_MEANINGS = [
+  'Die Eröffnende', 'Die Kuh', 'Die Sippe Imrans', 'Die Frauen', 'Der Tisch', 'Das Vieh', 'Die Höhen', 'Die Beute', 'Die Reue', 'Yunus',
+  'Hud', 'Yusuf', 'Der Donner', 'Ibrahim', 'Al-Hidschr', 'Die Bienen', 'Die Nachtreise', 'Die Höhle', 'Maryam', 'Ta-Ha',
+  'Die Propheten', 'Die Pilgerfahrt', 'Die Gläubigen', 'Das Licht', 'Die Unterscheidung', 'Die Dichter', 'Die Ameisen', 'Die Geschichten', 'Die Spinne', 'Die Römer',
+  'Luqman', 'Die Niederwerfung', 'Die Gruppierungen', 'Saba', 'Der Erschaffer', 'Ya-Sin', 'Die sich Reihenden', 'Sad', 'Die Scharen', 'Der Vergebende',
+  'Ausführlich dargelegt', 'Die Beratung', 'Der Goldschmuck', 'Der Rauch', 'Die Kniende', 'Die Sanddünen', 'Muhammad', 'Der Sieg', 'Die Gemächer', 'Qaf',
+  'Die Zerstreuenden', 'Der Berg', 'Der Stern', 'Der Mond', 'Der Allerbarmer', 'Das Ereignis', 'Das Eisen', 'Die Streitende', 'Die Versammlung', 'Die Geprüfte',
+  'Die Reihe', 'Der Freitag', 'Die Heuchler', 'Die Übervorteilung', 'Die Scheidung', 'Das Verbot', 'Die Herrschaft', 'Das Schreibrohr', 'Die fällig Werdende', 'Die Aufstiegswege',
+  'Nuh', 'Die Dschinn', 'Der Eingehüllte', 'Der Zugedeckte', 'Die Auferstehung', 'Der Mensch', 'Die Entsandten', 'Die Kunde', 'Die Entreißenden', 'Er blickte finster',
+  'Das Umschlingen', 'Das Zerbrechen', 'Die das Maß Kürzenden', 'Das Zerspalten', 'Die Türme', 'Der Pochende', 'Der Höchste', 'Die Überdeckende', 'Die Morgendämmerung', 'Die Stadt',
+  'Die Sonne', 'Die Nacht', 'Die Morgenhelle', 'Das Weiten', 'Die Feige', 'Das Anhaftende', 'Die Bestimmung', 'Der klare Beweis', 'Das Beben', 'Die Rennenden',
+  'Das Verhängnis', 'Die Vermehrung', 'Das Zeitalter', 'Der Stichler', 'Der Elefant', 'Die Quraisch', 'Die Hilfeleistung', 'Die Fülle', 'Die Ungläubigen', 'Die Hilfe',
+  'Die Palmfasern', 'Die Aufrichtigkeit', 'Das Morgengrauen', 'Die Menschen',
 ]
 
 async function loadRaw(id) {
@@ -100,6 +117,7 @@ for (const edition of EDITIONS) {
     nameEn: s.englishName,
     nameTr: TURKISH_NAMES[i],
     meaningEn: s.englishNameTranslation,
+    meaningDe: GERMAN_MEANINGS[i],
     revelation: s.revelationType,
     ayahCount: s.ayahs.length,
   }))

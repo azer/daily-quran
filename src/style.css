@@ -343,8 +343,7 @@ button {
   height: 1em;
 }
 
-.intro h2,
-.day-head .month .sub {
+.intro h2 {
   font: 0.62em var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -383,10 +382,6 @@ button {
 
 .bars a.on {
   background: var(--fg);
-}
-
-.day-head .month {
-  break-inside: avoid;
 }
 
 .year {

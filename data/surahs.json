@@ -5,6 +5,7 @@
   "nameEn": "Al-Faatiha",
   "nameTr": "Fatiha",
   "meaningEn": "The Opening",
+  "meaningDe": "Die Eröffnende",
   "revelation": "Meccan",
   "ayahCount": 7
  },
@@ -14,6 +15,7 @@
   "nameEn": "Al-Baqara",
   "nameTr": "Bakara",
   "meaningEn": "The Cow",
+  "meaningDe": "Die Kuh",
   "revelation": "Medinan",
   "ayahCount": 286
  },
@@ -23,6 +25,7 @@
   "nameEn": "Aal-i-Imraan",
   "nameTr": "Âl-i İmran",
   "meaningEn": "The Family of Imraan",
+  "meaningDe": "Die Sippe Imrans",
   "revelation": "Medinan",
   "ayahCount": 200
  },
@@ -32,6 +35,7 @@
   "nameEn": "An-Nisaa",
   "nameTr": "Nisa",
   "meaningEn": "The Women",
+  "meaningDe": "Die Frauen",
   "revelation": "Medinan",
   "ayahCount": 176
  },
@@ -41,6 +45,7 @@
   "nameEn": "Al-Maaida",
   "nameTr": "Maide",
   "meaningEn": "The Table",
+  "meaningDe": "Der Tisch",
   "revelation": "Medinan",
   "ayahCount": 120
  },
@@ -50,6 +55,7 @@
   "nameEn": "Al-An'aam",
   "nameTr": "En'am",
   "meaningEn": "The Cattle",
+  "meaningDe": "Das Vieh",
   "revelation": "Meccan",
   "ayahCount": 165
  },
@@ -59,6 +65,7 @@
   "nameEn": "Al-A'raaf",
   "nameTr": "A'raf",
   "meaningEn": "The Heights",
+  "meaningDe": "Die Höhen",
   "revelation": "Meccan",
   "ayahCount": 206
  },
@@ -68,6 +75,7 @@
   "nameEn": "Al-Anfaal",
   "nameTr": "Enfal",
   "meaningEn": "The Spoils of War",
+  "meaningDe": "Die Beute",
   "revelation": "Medinan",
   "ayahCount": 75
  },
@@ -77,6 +85,7 @@
   "nameEn": "At-Tawba",
   "nameTr": "Tevbe",
   "meaningEn": "The Repentance",
+  "meaningDe": "Die Reue",
   "revelation": "Medinan",
   "ayahCount": 129
  },
@@ -86,6 +95,7 @@
   "nameEn": "Yunus",
   "nameTr": "Yunus",
   "meaningEn": "Jonas",
+  "meaningDe": "Yunus",
   "revelation": "Meccan",
   "ayahCount": 109
  },
@@ -95,6 +105,7 @@
   "nameEn": "Hud",
   "nameTr": "Hud",
   "meaningEn": "Hud",
+  "meaningDe": "Hud",
   "revelation": "Meccan",
   "ayahCount": 123
  },
@@ -104,6 +115,7 @@
   "nameEn": "Yusuf",
   "nameTr": "Yusuf",
   "meaningEn": "Joseph",
+  "meaningDe": "Yusuf",
   "revelation": "Meccan",
   "ayahCount": 111
  },
@@ -113,6 +125,7 @@
   "nameEn": "Ar-Ra'd",
   "nameTr": "Ra'd",
   "meaningEn": "The Thunder",
+  "meaningDe": "Der Donner",
   "revelation": "Medinan",
   "ayahCount": 43
  },
@@ -122,6 +135,7 @@
   "nameEn": "Ibrahim",
   "nameTr": "İbrahim",
   "meaningEn": "Abraham",
+  "meaningDe": "Ibrahim",
   "revelation": "Meccan",
   "ayahCount": 52
  },
@@ -131,6 +145,7 @@
   "nameEn": "Al-Hijr",
   "nameTr": "Hicr",
   "meaningEn": "The Rock",
+  "meaningDe": "Al-Hidschr",
   "revelation": "Meccan",
   "ayahCount": 99
  },
@@ -140,6 +155,7 @@
   "nameEn": "An-Nahl",
   "nameTr": "Nahl",
   "meaningEn": "The Bee",
+  "meaningDe": "Die Bienen",
   "revelation": "Meccan",
   "ayahCount": 128
  },
@@ -149,6 +165,7 @@
   "nameEn": "Al-Israa",
   "nameTr": "İsra",
   "meaningEn": "The Night Journey",
+  "meaningDe": "Die Nachtreise",
   "revelation": "Meccan",
   "ayahCount": 111
  },
@@ -158,6 +175,7 @@
   "nameEn": "Al-Kahf",
   "nameTr": "Kehf",
   "meaningEn": "The Cave",
+  "meaningDe": "Die Höhle",
   "revelation": "Meccan",
   "ayahCount": 110
  },
@@ -167,6 +185,7 @@
   "nameEn": "Maryam",
   "nameTr": "Meryem",
   "meaningEn": "Mary",
+  "meaningDe": "Maryam",
   "revelation": "Meccan",
   "ayahCount": 98
  },
@@ -176,6 +195,7 @@
   "nameEn": "Taa-Haa",
   "nameTr": "Taha",
   "meaningEn": "Taa-Haa",
+  "meaningDe": "Ta-Ha",
   "revelation": "Meccan",
   "ayahCount": 135
  },
@@ -185,6 +205,7 @@
   "nameEn": "Al-Anbiyaa",
   "nameTr": "Enbiya",
   "meaningEn": "The Prophets",
+  "meaningDe": "Die Propheten",
   "revelation": "Meccan",
   "ayahCount": 112
  },
@@ -194,6 +215,7 @@
   "nameEn": "Al-Hajj",
   "nameTr": "Hac",
   "meaningEn": "The Pilgrimage",
+  "meaningDe": "Die Pilgerfahrt",
   "revelation": "Medinan",
   "ayahCount": 78
  },
@@ -203,6 +225,7 @@
   "nameEn": "Al-Muminoon",
   "nameTr": "Mü'minun",
   "meaningEn": "The Believers",
+  "meaningDe": "Die Gläubigen",
   "revelation": "Meccan",
   "ayahCount": 118
  },
@@ -212,6 +235,7 @@
   "nameEn": "An-Noor",
   "nameTr": "Nur",
   "meaningEn": "The Light",
+  "meaningDe": "Das Licht",
   "revelation": "Medinan",
   "ayahCount": 64
  },
@@ -221,6 +245,7 @@
   "nameEn": "Al-Furqaan",
   "nameTr": "Furkan",
   "meaningEn": "The Criterion",
+  "meaningDe": "Die Unterscheidung",
   "revelation": "Meccan",
   "ayahCount": 77
  },
@@ -230,6 +255,7 @@
   "nameEn": "Ash-Shu'araa",
   "nameTr": "Şuara",
   "meaningEn": "The Poets",
+  "meaningDe": "Die Dichter",
   "revelation": "Meccan",
   "ayahCount": 227
  },
@@ -239,6 +265,7 @@
   "nameEn": "An-Naml",
   "nameTr": "Neml",
   "meaningEn": "The Ant",
+  "meaningDe": "Die Ameisen",
   "revelation": "Meccan",
   "ayahCount": 93
  },
@@ -248,6 +275,7 @@
   "nameEn": "Al-Qasas",
   "nameTr": "Kasas",
   "meaningEn": "The Stories",
+  "meaningDe": "Die Geschichten",
   "revelation": "Meccan",
   "ayahCount": 88
  },
@@ -257,6 +285,7 @@
   "nameEn": "Al-Ankaboot",
   "nameTr": "Ankebut",
   "meaningEn": "The Spider",
+  "meaningDe": "Die Spinne",
   "revelation": "Meccan",
   "ayahCount": 69
  },
@@ -266,6 +295,7 @@
   "nameEn": "Ar-Room",
   "nameTr": "Rum",
   "meaningEn": "The Romans",
+  "meaningDe": "Die Römer",
   "revelation": "Meccan",
   "ayahCount": 60
  },
@@ -275,6 +305,7 @@
   "nameEn": "Luqman",
   "nameTr": "Lokman",
   "meaningEn": "Luqman",
+  "meaningDe": "Luqman",
   "revelation": "Meccan",
   "ayahCount": 34
  },
@@ -284,6 +315,7 @@
   "nameEn": "As-Sajda",
   "nameTr": "Secde",
   "meaningEn": "The Prostration",
+  "meaningDe": "Die Niederwerfung",
   "revelation": "Meccan",
   "ayahCount": 30
  },
@@ -293,6 +325,7 @@
   "nameEn": "Al-Ahzaab",
   "nameTr": "Ahzab",
   "meaningEn": "The Clans",
+  "meaningDe": "Die Gruppierungen",
   "revelation": "Medinan",
   "ayahCount": 73
  },
@@ -302,6 +335,7 @@
   "nameEn": "Saba",
   "nameTr": "Sebe'",
   "meaningEn": "Sheba",
+  "meaningDe": "Saba",
   "revelation": "Meccan",
   "ayahCount": 54
  },
@@ -311,6 +345,7 @@
   "nameEn": "Faatir",
   "nameTr": "Fatır",
   "meaningEn": "The Originator",
+  "meaningDe": "Der Erschaffer",
   "revelation": "Meccan",
   "ayahCount": 45
  },
@@ -320,6 +355,7 @@
   "nameEn": "Yaseen",
   "nameTr": "Yasin",
   "meaningEn": "Yaseen",
+  "meaningDe": "Ya-Sin",
   "revelation": "Meccan",
   "ayahCount": 83
  },
@@ -329,6 +365,7 @@
   "nameEn": "As-Saaffaat",
   "nameTr": "Saffat",
   "meaningEn": "Those drawn up in Ranks",
+  "meaningDe": "Die sich Reihenden",
   "revelation": "Meccan",
   "ayahCount": 182
  },
@@ -338,6 +375,7 @@
   "nameEn": "Saad",
   "nameTr": "Sad",
   "meaningEn": "The letter Saad",
+  "meaningDe": "Sad",
   "revelation": "Meccan",
   "ayahCount": 88
  },
@@ -347,6 +385,7 @@
   "nameEn": "Az-Zumar",
   "nameTr": "Zümer",
   "meaningEn": "The Groups",
+  "meaningDe": "Die Scharen",
   "revelation": "Meccan",
   "ayahCount": 75
  },
@@ -356,6 +395,7 @@
   "nameEn": "Ghafir",
   "nameTr": "Mü'min",
   "meaningEn": "The Forgiver",
+  "meaningDe": "Der Vergebende",
   "revelation": "Meccan",
   "ayahCount": 85
  },
@@ -365,6 +405,7 @@
   "nameEn": "Fussilat",
   "nameTr": "Fussilet",
   "meaningEn": "Explained in detail",
+  "meaningDe": "Ausführlich dargelegt",
   "revelation": "Meccan",
   "ayahCount": 54
  },
@@ -374,6 +415,7 @@
   "nameEn": "Ash-Shura",
   "nameTr": "Şura",
   "meaningEn": "Consultation",
+  "meaningDe": "Die Beratung",
   "revelation": "Meccan",
   "ayahCount": 53
  },
@@ -383,6 +425,7 @@
   "nameEn": "Az-Zukhruf",
   "nameTr": "Zuhruf",
   "meaningEn": "Ornaments of gold",
+  "meaningDe": "Der Goldschmuck",
   "revelation": "Meccan",
   "ayahCount": 89
  },
@@ -392,6 +435,7 @@
   "nameEn": "Ad-Dukhaan",
   "nameTr": "Duhan",
   "meaningEn": "The Smoke",
+  "meaningDe": "Der Rauch",
   "revelation": "Meccan",
   "ayahCount": 59
  },
@@ -401,6 +445,7 @@
   "nameEn": "Al-Jaathiya",
   "nameTr": "Casiye",
   "meaningEn": "Crouching",
+  "meaningDe": "Die Kniende",
   "revelation": "Meccan",
   "ayahCount": 37
  },
@@ -410,6 +455,7 @@
   "nameEn": "Al-Ahqaf",
   "nameTr": "Ahkaf",
   "meaningEn": "The Dunes",
+  "meaningDe": "Die Sanddünen",
   "revelation": "Meccan",
   "ayahCount": 35
  },
@@ -419,6 +465,7 @@
   "nameEn": "Muhammad",
   "nameTr": "Muhammed",
   "meaningEn": "Muhammad",
+  "meaningDe": "Muhammad",
   "revelation": "Medinan",
   "ayahCount": 38
  },
@@ -428,6 +475,7 @@
   "nameEn": "Al-Fath",
   "nameTr": "Fetih",
   "meaningEn": "The Victory",
+  "meaningDe": "Der Sieg",
   "revelation": "Medinan",
   "ayahCount": 29
  },
@@ -437,6 +485,7 @@
   "nameEn": "Al-Hujuraat",
   "nameTr": "Hucurat",
   "meaningEn": "The Inner Apartments",
+  "meaningDe": "Die Gemächer",
   "revelation": "Medinan",
   "ayahCount": 18
  },
@@ -446,6 +495,7 @@
   "nameEn": "Qaaf",
   "nameTr": "Kaf",
   "meaningEn": "The letter Qaaf",
+  "meaningDe": "Qaf",
   "revelation": "Meccan",
   "ayahCount": 45
  },
@@ -455,6 +505,7 @@
   "nameEn": "Adh-Dhaariyat",
   "nameTr": "Zariyat",
   "meaningEn": "The Winnowing Winds",
+  "meaningDe": "Die Zerstreuenden",
   "revelation": "Meccan",
   "ayahCount": 60
  },
@@ -464,6 +515,7 @@
   "nameEn": "At-Tur",
   "nameTr": "Tur",
   "meaningEn": "The Mount",
+  "meaningDe": "Der Berg",
   "revelation": "Meccan",
   "ayahCount": 49
  },
@@ -473,6 +525,7 @@
   "nameEn": "An-Najm",
   "nameTr": "Necm",
   "meaningEn": "The Star",
+  "meaningDe": "Der Stern",
   "revelation": "Meccan",
   "ayahCount": 62
  },
@@ -482,6 +535,7 @@
   "nameEn": "Al-Qamar",
   "nameTr": "Kamer",
   "meaningEn": "The Moon",
+  "meaningDe": "Der Mond",
   "revelation": "Meccan",
   "ayahCount": 55
  },
@@ -491,6 +545,7 @@
   "nameEn": "Ar-Rahmaan",
   "nameTr": "Rahman",
   "meaningEn": "The Beneficent",
+  "meaningDe": "Der Allerbarmer",
   "revelation": "Medinan",
   "ayahCount": 78
  },
@@ -500,6 +555,7 @@
   "nameEn": "Al-Waaqia",
   "nameTr": "Vakıa",
   "meaningEn": "The Inevitable",
+  "meaningDe": "Das Ereignis",
   "revelation": "Meccan",
   "ayahCount": 96
  },
@@ -509,6 +565,7 @@
   "nameEn": "Al-Hadid",
   "nameTr": "Hadid",
   "meaningEn": "The Iron",
+  "meaningDe": "Das Eisen",
   "revelation": "Medinan",
   "ayahCount": 29
  },
@@ -518,6 +575,7 @@
   "nameEn": "Al-Mujaadila",
   "nameTr": "Mücadele",
   "meaningEn": "The Pleading Woman",
+  "meaningDe": "Die Streitende",
   "revelation": "Medinan",
   "ayahCount": 22
  },
@@ -527,6 +585,7 @@
   "nameEn": "Al-Hashr",
   "nameTr": "Haşr",
   "meaningEn": "The Exile",
+  "meaningDe": "Die Versammlung",
   "revelation": "Medinan",
   "ayahCount": 24
  },
@@ -536,6 +595,7 @@
   "nameEn": "Al-Mumtahana",
   "nameTr": "Mümtehine",
   "meaningEn": "She that is to be examined",
+  "meaningDe": "Die Geprüfte",
   "revelation": "Medinan",
   "ayahCount": 13
  },
@@ -545,6 +605,7 @@
   "nameEn": "As-Saff",
   "nameTr": "Saff",
   "meaningEn": "The Ranks",
+  "meaningDe": "Die Reihe",
   "revelation": "Medinan",
   "ayahCount": 14
  },
@@ -554,6 +615,7 @@
   "nameEn": "Al-Jumu'a",
   "nameTr": "Cuma",
   "meaningEn": "Friday",
+  "meaningDe": "Der Freitag",
   "revelation": "Medinan",
   "ayahCount": 11
  },
@@ -563,6 +625,7 @@
   "nameEn": "Al-Munaafiqoon",
   "nameTr": "Münafikun",
   "meaningEn": "The Hypocrites",
+  "meaningDe": "Die Heuchler",
   "revelation": "Medinan",
   "ayahCount": 11
  },
@@ -572,6 +635,7 @@
   "nameEn": "At-Taghaabun",
   "nameTr": "Teğabün",
   "meaningEn": "Mutual Disillusion",
+  "meaningDe": "Die Übervorteilung",
   "revelation": "Medinan",
   "ayahCount": 18
  },
@@ -581,6 +645,7 @@
   "nameEn": "At-Talaaq",
   "nameTr": "Talak",
   "meaningEn": "Divorce",
+  "meaningDe": "Die Scheidung",
   "revelation": "Medinan",
   "ayahCount": 12
  },
@@ -590,6 +655,7 @@
   "nameEn": "At-Tahrim",
   "nameTr": "Tahrim",
   "meaningEn": "The Prohibition",
+  "meaningDe": "Das Verbot",
   "revelation": "Medinan",
   "ayahCount": 12
  },
@@ -599,6 +665,7 @@
   "nameEn": "Al-Mulk",
   "nameTr": "Mülk",
   "meaningEn": "The Sovereignty",
+  "meaningDe": "Die Herrschaft",
   "revelation": "Meccan",
   "ayahCount": 30
  },
@@ -608,6 +675,7 @@
   "nameEn": "Al-Qalam",
   "nameTr": "Kalem",
   "meaningEn": "The Pen",
+  "meaningDe": "Das Schreibrohr",
   "revelation": "Meccan",
   "ayahCount": 52
  },
@@ -617,6 +685,7 @@
   "nameEn": "Al-Haaqqa",
   "nameTr": "Hakka",
   "meaningEn": "The Reality",
+  "meaningDe": "Die fällig Werdende",
   "revelation": "Meccan",
   "ayahCount": 52
  },
@@ -626,6 +695,7 @@
   "nameEn": "Al-Ma'aarij",
   "nameTr": "Mearic",
   "meaningEn": "The Ascending Stairways",
+  "meaningDe": "Die Aufstiegswege",
   "revelation": "Meccan",
   "ayahCount": 44
  },
@@ -635,6 +705,7 @@
   "nameEn": "Nooh",
   "nameTr": "Nuh",
   "meaningEn": "Noah",
+  "meaningDe": "Nuh",
   "revelation": "Meccan",
   "ayahCount": 28
  },
@@ -644,6 +715,7 @@
   "nameEn": "Al-Jinn",
   "nameTr": "Cin",
   "meaningEn": "The Jinn",
+  "meaningDe": "Die Dschinn",
   "revelation": "Meccan",
   "ayahCount": 28
  },
@@ -653,6 +725,7 @@
   "nameEn": "Al-Muzzammil",
   "nameTr": "Müzzemmil",
   "meaningEn": "The Enshrouded One",
+  "meaningDe": "Der Eingehüllte",
   "revelation": "Meccan",
   "ayahCount": 20
  },
@@ -662,6 +735,7 @@
   "nameEn": "Al-Muddaththir",
   "nameTr": "Müddessir",
   "meaningEn": "The Cloaked One",
+  "meaningDe": "Der Zugedeckte",
   "revelation": "Meccan",
   "ayahCount": 56
  },
@@ -671,6 +745,7 @@
   "nameEn": "Al-Qiyaama",
   "nameTr": "Kıyame",
   "meaningEn": "The Resurrection",
+  "meaningDe": "Die Auferstehung",
   "revelation": "Meccan",
   "ayahCount": 40
  },
@@ -680,6 +755,7 @@
   "nameEn": "Al-Insaan",
   "nameTr": "İnsan",
   "meaningEn": "Man",
+  "meaningDe": "Der Mensch",
   "revelation": "Medinan",
   "ayahCount": 31
  },
@@ -689,6 +765,7 @@
   "nameEn": "Al-Mursalaat",
   "nameTr": "Mürselat",
   "meaningEn": "The Emissaries",
+  "meaningDe": "Die Entsandten",
   "revelation": "Meccan",
   "ayahCount": 50
  },
@@ -698,6 +775,7 @@
   "nameEn": "An-Naba",
   "nameTr": "Nebe'",
   "meaningEn": "The Announcement",
+  "meaningDe": "Die Kunde",
   "revelation": "Meccan",
   "ayahCount": 40
  },
@@ -707,6 +785,7 @@
   "nameEn": "An-Naazi'aat",
   "nameTr": "Naziat",
   "meaningEn": "Those who drag forth",
+  "meaningDe": "Die Entreißenden",
   "revelation": "Meccan",
   "ayahCount": 46
  },
@@ -716,6 +795,7 @@
   "nameEn": "Abasa",
   "nameTr": "Abese",
   "meaningEn": "He frowned",
+  "meaningDe": "Er blickte finster",
   "revelation": "Meccan",
   "ayahCount": 42
  },
@@ -725,6 +805,7 @@
   "nameEn": "At-Takwir",
   "nameTr": "Tekvir",
   "meaningEn": "The Overthrowing",
+  "meaningDe": "Das Umschlingen",
   "revelation": "Meccan",
   "ayahCount": 29
  },
@@ -734,6 +815,7 @@
   "nameEn": "Al-Infitaar",
   "nameTr": "İnfitar",
   "meaningEn": "The Cleaving",
+  "meaningDe": "Das Zerbrechen",
   "revelation": "Meccan",
   "ayahCount": 19
  },
@@ -743,6 +825,7 @@
   "nameEn": "Al-Mutaffifin",
   "nameTr": "Mutaffifin",
   "meaningEn": "Defrauding",
+  "meaningDe": "Die das Maß Kürzenden",
   "revelation": "Meccan",
   "ayahCount": 36
  },
@@ -752,6 +835,7 @@
   "nameEn": "Al-Inshiqaaq",
   "nameTr": "İnşikak",
   "meaningEn": "The Splitting Open",
+  "meaningDe": "Das Zerspalten",
   "revelation": "Meccan",
   "ayahCount": 25
  },
@@ -761,6 +845,7 @@
   "nameEn": "Al-Burooj",
   "nameTr": "Büruc",
   "meaningEn": "The Constellations",
+  "meaningDe": "Die Türme",
   "revelation": "Meccan",
   "ayahCount": 22
  },
@@ -770,6 +855,7 @@
   "nameEn": "At-Taariq",
   "nameTr": "Tarık",
   "meaningEn": "The Morning Star",
+  "meaningDe": "Der Pochende",
   "revelation": "Meccan",
   "ayahCount": 17
  },
@@ -779,6 +865,7 @@
   "nameEn": "Al-A'laa",
   "nameTr": "A'la",
   "meaningEn": "The Most High",
+  "meaningDe": "Der Höchste",
   "revelation": "Meccan",
   "ayahCount": 19
  },
@@ -788,6 +875,7 @@
   "nameEn": "Al-Ghaashiya",
   "nameTr": "Ğaşiye",
   "meaningEn": "The Overwhelming",
+  "meaningDe": "Die Überdeckende",
   "revelation": "Meccan",
   "ayahCount": 26
  },
@@ -797,6 +885,7 @@
   "nameEn": "Al-Fajr",
   "nameTr": "Fecr",
   "meaningEn": "The Dawn",
+  "meaningDe": "Die Morgendämmerung",
   "revelation": "Meccan",
   "ayahCount": 30
  },
@@ -806,6 +895,7 @@
   "nameEn": "Al-Balad",
   "nameTr": "Beled",
   "meaningEn": "The City",
+  "meaningDe": "Die Stadt",
   "revelation": "Meccan",
   "ayahCount": 20
  },
@@ -815,6 +905,7 @@
   "nameEn": "Ash-Shams",
   "nameTr": "Şems",
   "meaningEn": "The Sun",
+  "meaningDe": "Die Sonne",
   "revelation": "Meccan",
   "ayahCount": 15
  },
@@ -824,6 +915,7 @@
   "nameEn": "Al-Lail",
   "nameTr": "Leyl",
   "meaningEn": "The Night",
+  "meaningDe": "Die Nacht",
   "revelation": "Meccan",
   "ayahCount": 21
  },
@@ -833,6 +925,7 @@
   "nameEn": "Ad-Dhuhaa",
   "nameTr": "Duha",
   "meaningEn": "The Morning Hours",
+  "meaningDe": "Die Morgenhelle",
   "revelation": "Meccan",
   "ayahCount": 11
  },
@@ -842,6 +935,7 @@
   "nameEn": "Ash-Sharh",
   "nameTr": "İnşirah",
   "meaningEn": "The Consolation",
+  "meaningDe": "Das Weiten",
   "revelation": "Meccan",
   "ayahCount": 8
  },
@@ -851,6 +945,7 @@
   "nameEn": "At-Tin",
   "nameTr": "Tin",
   "meaningEn": "The Fig",
+  "meaningDe": "Die Feige",
   "revelation": "Meccan",
   "ayahCount": 8
  },
@@ -860,6 +955,7 @@
   "nameEn": "Al-Alaq",
   "nameTr": "Alak",
   "meaningEn": "The Clot",
+  "meaningDe": "Das Anhaftende",
   "revelation": "Meccan",
   "ayahCount": 19
  },
@@ -869,6 +965,7 @@
   "nameEn": "Al-Qadr",
   "nameTr": "Kadir",
   "meaningEn": "The Power, Fate",
+  "meaningDe": "Die Bestimmung",
   "revelation": "Meccan",
   "ayahCount": 5
  },
@@ -878,6 +975,7 @@
   "nameEn": "Al-Bayyina",
   "nameTr": "Beyyine",
   "meaningEn": "The Evidence",
+  "meaningDe": "Der klare Beweis",
   "revelation": "Medinan",
   "ayahCount": 8
  },
@@ -887,6 +985,7 @@
   "nameEn": "Az-Zalzala",
   "nameTr": "Zilzal",
   "meaningEn": "The Earthquake",
+  "meaningDe": "Das Beben",
   "revelation": "Medinan",
   "ayahCount": 8
  },
@@ -896,6 +995,7 @@
   "nameEn": "Al-Aadiyaat",
   "nameTr": "Adiyat",
   "meaningEn": "The Chargers",
+  "meaningDe": "Die Rennenden",
   "revelation": "Meccan",
   "ayahCount": 11
  },
@@ -905,6 +1005,7 @@
   "nameEn": "Al-Qaari'a",
   "nameTr": "Karia",
   "meaningEn": "The Calamity",
+  "meaningDe": "Das Verhängnis",
   "revelation": "Meccan",
   "ayahCount": 11
  },
@@ -914,6 +1015,7 @@
   "nameEn": "At-Takaathur",
   "nameTr": "Tekasür",
   "meaningEn": "Competition",
+  "meaningDe": "Die Vermehrung",
   "revelation": "Meccan",
   "ayahCount": 8
  },
@@ -923,6 +1025,7 @@
   "nameEn": "Al-Asr",
   "nameTr": "Asr",
   "meaningEn": "The Declining Day, Epoch",
+  "meaningDe": "Das Zeitalter",
   "revelation": "Meccan",
   "ayahCount": 3
  },
@@ -932,6 +1035,7 @@
   "nameEn": "Al-Humaza",
   "nameTr": "Hümeze",
   "meaningEn": "The Traducer",
+  "meaningDe": "Der Stichler",
   "revelation": "Meccan",
   "ayahCount": 9
  },
@@ -941,6 +1045,7 @@
   "nameEn": "Al-Fil",
   "nameTr": "Fil",
   "meaningEn": "The Elephant",
+  "meaningDe": "Der Elefant",
   "revelation": "Meccan",
   "ayahCount": 5
  },
@@ -950,6 +1055,7 @@
   "nameEn": "Quraish",
   "nameTr": "Kureyş",
   "meaningEn": "Quraysh",
+  "meaningDe": "Die Quraisch",
   "revelation": "Meccan",
   "ayahCount": 4
  },
@@ -959,6 +1065,7 @@
   "nameEn": "Al-Maa'un",
   "nameTr": "Maun",
   "meaningEn": "Almsgiving",
+  "meaningDe": "Die Hilfeleistung",
   "revelation": "Meccan",
   "ayahCount": 7
  },
@@ -968,6 +1075,7 @@
   "nameEn": "Al-Kawthar",
   "nameTr": "Kevser",
   "meaningEn": "Abundance",
+  "meaningDe": "Die Fülle",
   "revelation": "Meccan",
   "ayahCount": 3
  },
@@ -977,6 +1085,7 @@
   "nameEn": "Al-Kaafiroon",
   "nameTr": "Kafirun",
   "meaningEn": "The Disbelievers",
+  "meaningDe": "Die Ungläubigen",
   "revelation": "Meccan",
   "ayahCount": 6
  },
@@ -986,6 +1095,7 @@
   "nameEn": "An-Nasr",
   "nameTr": "Nasr",
   "meaningEn": "Divine Support",
+  "meaningDe": "Die Hilfe",
   "revelation": "Medinan",
   "ayahCount": 3
  },
@@ -995,6 +1105,7 @@
   "nameEn": "Al-Masad",
   "nameTr": "Tebbet",
   "meaningEn": "The Palm Fibre",
+  "meaningDe": "Die Palmfasern",
   "revelation": "Meccan",
   "ayahCount": 5
  },
@@ -1004,6 +1115,7 @@
   "nameEn": "Al-Ikhlaas",
   "nameTr": "İhlas",
   "meaningEn": "Sincerity",
+  "meaningDe": "Die Aufrichtigkeit",
   "revelation": "Meccan",
   "ayahCount": 4
  },
@@ -1013,6 +1125,7 @@
   "nameEn": "Al-Falaq",
   "nameTr": "Felak",
   "meaningEn": "The Dawn",
+  "meaningDe": "Das Morgengrauen",
   "revelation": "Meccan",
   "ayahCount": 5
  },
@@ -1022,6 +1135,7 @@
   "nameEn": "An-Naas",
   "nameTr": "Nas",
   "meaningEn": "Mankind",
+  "meaningDe": "Die Menschen",
   "revelation": "Meccan",
   "ayahCount": 6
  }

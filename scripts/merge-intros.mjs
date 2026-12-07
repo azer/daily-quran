@@ -1,5 +1,5 @@
 // Merges the intro batches in data/intros/part-*.json into data/intros.json and checks them:
-// every day of the 354 present, all three languages, right script, short.
+// every day of the 354 present, all four languages, right script, short.
 
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
@@ -11,6 +11,10 @@ const all = {}
 for (const file of (await readdir(dir)).filter((f) => /^part-\d+\.json$/.test(f)).sort()) {
   Object.assign(all, JSON.parse(await readFile(join(dir, file), 'utf8')))
 }
+// German was added later, as data/intros/de-part-*.json: { day: text }
+for (const file of (await readdir(dir)).filter((f) => /^de-part-\d+\.json$/.test(f)).sort()) {
+  for (const [day, text] of Object.entries(JSON.parse(await readFile(join(dir, file), 'utf8')))) all[day].de = text
+}
 
 const problems = []
 const out = {}
@@ -21,7 +25,7 @@ for (let day = 1; day <= 354; day++) {
     continue
   }
   out[day] = {}
-  for (const lang of ['en', 'tr', 'ar']) {
+  for (const lang of ['en', 'tr', 'de', 'ar']) {
     const text = (intro[lang] ?? '').trim()
     out[day][lang] = text
     const words = text.split(/\s+/).length
@@ -29,7 +33,7 @@ for (let day = 1; day <= 354; day++) {
     if (!text) problems.push(`day ${day} ${lang}: empty`)
     else if (words < 4 || words > 20) problems.push(`day ${day} ${lang}: ${words} words`)
     if (lang === 'ar' ? arabic < 0.9 : arabic > 0) problems.push(`day ${day} ${lang}: wrong script`)
-    if (/[—;]|\bGod\b/.test(text)) problems.push(`day ${day} ${lang}: em dash, semicolon or "God"`)
+    if (/[—;]|\bGod\b|\bGott\b/.test(text)) problems.push(`day ${day} ${lang}: em dash, semicolon or "God"`)
   }
 }
 await writeFile(join(root, 'data/intros.json'), JSON.stringify(out, null, 1) + '\n')

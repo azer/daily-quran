@@ -15,7 +15,7 @@ import structure from '../data/structure.json'
 import { STRINGS, type Lang } from './strings'
 import { loadReciters, trackFor, type Reciter } from './reciters'
 
-type Layer = 'ar' | 'tl' | 'en' | 'tr'
+type Layer = 'ar' | 'tl' | 'en' | 'tr' | 'de'
 type SurahText = Record<Layer, string[]>
 type Theme = 'paper' | 'white' | 'dark'
 
@@ -26,7 +26,7 @@ interface Position {
   off: number
 }
 
-const LAYERS: Layer[] = ['ar', 'tl', 'tr', 'en'] // reading order: Turkish before English
+const LAYERS: Layer[] = ['ar', 'tl', 'tr', 'de', 'en'] // reading order: Turkish before English
 // `scale` evens out faces that look small or large at the same point size
 const FONTS = {
   literata: { name: 'Literata', css: "'Literata Variable', Georgia, serif", scale: 1 },
@@ -50,6 +50,7 @@ const BASMALA: Record<Layer, string> = {
   tl: 'Bismillaahir Rahmaanir Raheem',
   en: 'In the name of Allah, the Entirely Merciful, the Especially Merciful.',
   tr: "Rahman ve Rahim olan Allah'ın adıyla",
+  de: 'Im Namen Allahs, des Allerbarmers, des Barmherzigen.',
 }
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -83,7 +84,8 @@ function save(key: string, value: unknown) {
   }
 }
 
-const turkish = navigator.language.toLowerCase().startsWith('tr')
+// The interface language the browser suggests.
+const native = ((['tr', 'de'] as Lang[]).find((l) => navigator.language.toLowerCase().startsWith(l)) ?? 'en') as Lang
 // What the reset button restores: how the page looks, not what it shows.
 const defaultLook = () => ({
   font: 'literata' as keyof typeof FONTS,
@@ -94,15 +96,18 @@ const defaultLook = () => ({
   theme: (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'paper') as Theme,
 })
 const prefs = load('prefs', {
-  lang: (turkish ? 'tr' : 'en') as Lang,
-  layers: { ar: true, tl: true, en: !turkish, tr: turkish } as Record<Layer, boolean>,
+  lang: native,
+  layers: { ar: true, tl: true, en: native === 'en', tr: native === 'tr', de: native === 'de' } as Record<Layer, boolean>,
   reciter: 'bunyamin-topcuoglu',
   welcomed: false, // the first-visit language choice has been made
   ...defaultLook(),
 })
 
+prefs.layers.de ??= false // settings saved before German existed
 const t = () => STRINGS[prefs.lang]
 const surahName = (n: number) => (prefs.lang === 'tr' ? surahs[n - 1].nameTr : surahs[n - 1].nameEn)
+// What the surah's name means, where the interface language has it.
+const surahMeaning = (n: number) => (prefs.lang === 'en' ? surahs[n - 1].meaningEn : prefs.lang === 'de' ? surahs[n - 1].meaningDe : '')
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const arabicDigits = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d])
 
@@ -251,14 +256,14 @@ function render() {
     }
     const num = n && layer === numbered ? `<span class="n">${n}</span>` : ''
     const cls = layer === 'tl' ? 'tl' : 'tx'
-    return `<p class="${cls}" lang="${layer === 'tr' ? 'tr' : 'en'}">${num}${esc(body)}</p>`
+    return `<p class="${cls}" lang="${layer === 'tl' ? 'en' : layer}">${num}${esc(body)}</p>`
   }
 
   const head = (surah: number, cls = '') => {
     const meta = surahs[surah - 1]
     // Al-Fatiha has the basmala as its first ayah; At-Tawba has none.
     const basmala = surah === 1 || surah === 9 ? '' : paragraph(on[0], BASMALA[on[0]]).replace('class="', 'class="basmala ')
-    const sub = [prefs.lang === 'en' ? meta.meaningEn : '', `${meta.ayahCount} ${t().ayahs}`].filter(Boolean)
+    const sub = [surahMeaning(surah), `${meta.ayahCount} ${t().ayahs}`].filter(Boolean)
     return `<header class="surah-head ${cls}">
       <p class="title-ar" lang="ar" dir="rtl">${meta.nameAr}</p>
       <h1>${esc(surahName(surah))}</h1>
@@ -333,10 +338,6 @@ function render() {
         <button class="cta" data-go="1">${t().start}</button>
       </div>
       ${intro ? `<section class="intro"${introLang === 'ar' ? ' lang="ar" dir="rtl"' : ''}><h2>${t().intro}</h2><p>${esc(intro)}</p></section>` : ''}
-      <div class="month">
-        <p class="sub">${esc(monthName(h.month))} · ${items.length} ${t().ayahs}</p>
-        <div class="bars">${bars(h.month)}</div>
-      </div>
     </header>` +
     body +
     `<footer class="day-foot">
@@ -479,7 +480,7 @@ function renderToc() {
       .join('') +
     surahs
       .map((s) => {
-        const sub = [prefs.lang === 'en' ? s.meaningEn : '', `${s.ayahCount} ${t().ayahs}`].filter(Boolean)
+        const sub = [surahMeaning(s.number), `${s.ayahCount} ${t().ayahs}`].filter(Boolean)
         return `<li><a href="#/${s.number}">
           <span class="num">${s.number}</span>
           <span class="name">${esc(surahName(s.number))}<small>${esc(sub.join(' · '))}</small></span>
@@ -549,7 +550,7 @@ function renderPanel() {
         ]),
       )}
       <h2>${s.theme}</h2>${cards('theme', 'themes', Object.entries(s.themes))}
-      <h2>${s.language}</h2>${cards('lang', '', [['en', 'English'], ['tr', 'Türkçe']])}
+      <h2>${s.language}</h2>${cards('lang', '', [['en', 'English'], ['tr', 'Türkçe'], ['de', 'Deutsch']])}
     </div>
     <button class="reset" data-reset>${s.reset}</button>`
   syncPanel()
@@ -949,8 +950,8 @@ welcome.hidden = prefs.welcomed
 welcome.addEventListener('click', (e) => {
   const choice = (e.target as Element).closest<HTMLElement>('[data-choice]')?.dataset.choice
   if (!choice) return
-  prefs.lang = choice === 'both' ? (turkish ? 'tr' : 'en') : (choice as Lang)
-  prefs.layers = { ar: true, tl: true, tr: choice !== 'en', en: choice !== 'tr' }
+  prefs.lang = choice === 'both' ? (native === 'tr' ? 'tr' : 'en') : (choice as Lang)
+  prefs.layers = { ar: true, tl: true, tr: choice === 'tr' || choice === 'both', en: choice === 'en' || choice === 'both', de: choice === 'de' }
   prefs.welcomed = true
   welcome.hidden = true
   applyPrefs() // saves

@@ -9,7 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/quran')
 
 // layer key in the app -> file in data/
-const LAYERS = { ar: 'ar.uthmani', tl: 'en.transliteration', en: 'en.sahih', tr: 'tr.diyanet' }
+const LAYERS = { ar: 'ar.uthmani', tl: 'en.transliteration', en: 'en.sahih', tr: 'tr.diyanet', de: 'de.bubenheim' }
 
 const editions = {}
 for (const [key, file] of Object.entries(LAYERS)) {
@@ -24,11 +24,11 @@ for (let i = 0; i < 114; i++) {
 }
 console.log('public/quran: 114 surahs')
 
-// Intros to the daily readings: data/intros.json ({ day: { en, tr, ar } }) -> public/intros/<lang>.json
+// Intros to the daily readings: data/intros.json ({ day: { en, tr, de, ar } }) -> public/intros/<lang>.json
 const introsDir = join(root, 'public/intros')
 await mkdir(introsDir, { recursive: true })
 const intros = JSON.parse(await readFile(join(root, 'data/intros.json'), 'utf8').catch(() => '{}'))
-for (const lang of ['en', 'tr', 'ar']) {
+for (const lang of ['en', 'tr', 'de', 'ar']) {
   const list = Array.from({ length: 354 }, (_, i) => intros[i + 1]?.[lang] ?? '')
   await writeFile(join(introsDir, `${lang}.json`), JSON.stringify(list))
 }
