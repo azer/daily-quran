@@ -1331,3 +1331,10 @@ body:has(.mini:not([hidden])) .status {
   height: 0.9rem;
   fill: var(--fg);
 }
+
+/* ---------- hosting ---------- */
+
+/* Netlify injects a "powered by" badge frame after the page loads; push it off the bottom edge. */
+#nl-badge-frame {
+  margin-bottom: -100px !important;
+}
