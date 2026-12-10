@@ -245,6 +245,63 @@ button {
   color: var(--muted);
 }
 
+/* the date, with an arrow on each side to step to the day before or after */
+.day-head .date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5em;
+}
+
+.day-head .date > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-head .date h1 {
+  margin-top: 0;
+}
+
+.day-head .date > a,
+.day-head .date > span {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.day-head .date > a {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 2.1rem/1 var(--sans);
+  padding-bottom: 0.15em; /* the chevron glyph sits low */
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.day-head .date > a:active {
+  background: var(--soft);
+  color: var(--fg);
+}
+
+@media (hover: hover) {
+  .day-head .date > a:hover {
+    background: var(--soft);
+    color: var(--fg);
+  }
+}
+
+.to-today {
+  display: inline-block;
+  margin-top: 0.9em;
+  padding: 0.45em 1em;
+  border: 1px solid var(--rule);
+  border-radius: 2em;
+  font: 0.75em var(--sans);
+  color: inherit;
+  text-decoration: none;
+}
+
 .day-head .span {
   margin: 0 0 0.7em;
   border: 1px solid var(--fg);

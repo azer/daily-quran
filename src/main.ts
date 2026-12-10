@@ -325,12 +325,22 @@ function render() {
     for (let n = from; n <= to; n++) body += ayah(surah, n)
   }
   const other = (d: number, label: string) => (d >= 1 && d <= plan.length ? `<a href="#/day/${d}">${label}</a>` : '<span></span>')
+  // arrows beside the date step a day back or forward, to catch up on a missed reading or read ahead
+  const stepTo = (d: number, glyph: string, label: string) =>
+    d >= 1 && d <= plan.length ? `<a href="#/day/${d}" aria-label="${label}">${glyph}</a>` : '<span></span>'
 
   flow.innerHTML =
     `<header class="day-head">
       <p class="sub">${t().today} · ${t().dayOf(day, plan.length)}</p>
-      <h1>${h.day} ${esc(monthName(h.month))} ${h.year}</h1>
-      <p class="solar">${esc(solar)}</p>
+      <nav class="date">
+        ${stepTo(day - 1, '‹', t().prevDay)}
+        <div>
+          <h1>${h.day} ${esc(monthName(h.month))} ${h.year}</h1>
+          <p class="solar">${esc(solar)}</p>
+        </div>
+        ${stepTo(day + 1, '›', t().nextDay)}
+      </nav>
+      ${isToday ? '' : `<a class="to-today" href="#/">${t().backToToday}</a>`}
       <h2 class="reading-title">${isToday ? t().todaysReading : t().readingOf(day)}</h2>
       <div class="span">${place(t().starts, s1, a1, 1)}${place(t().ends, s2, a2, items.length)}</div>
       <div class="actions">
@@ -730,23 +740,13 @@ let audioSurah = 0 // surah loaded in the player, 0 when it is closed
 let audioReciter: Reciter | undefined
 let audioFor = '' // the view ▶ was pressed on, so pressing it again there resumes
 let queue: number[] = [] // surahs of the day's reading still to come
-let stopAt = 0 // where the day's reading ends in its last recording, as a fraction; 0 = play to the end
 let audioFailed = false
-let resumeAt = 0 // fraction to jump to once the next recording knows its length
-let resumeLead = 0 // seconds to start before that point
+let resumeAt = 0 // fraction to jump to once the next recording knows its length (switching reciters)
 let seeking = false
 
 /** The chosen reciter if they have this surah (`whole`: all of it), otherwise the first one who has all of it. */
 const reciterFor = (surah: number, whole = false) =>
   reciters.find((r) => r.id === prefs.reciter && (whole ? r.surahs[surah] : trackFor(r, surah))) ?? reciters.find((r) => r.surahs[surah])
-
-// There is no per-ayah timing for these recordings. An ayah's place in a recording is estimated
-// from how much of the surah's text comes before it, which is close but not exact.
-const lettersIn = (ayahs: string[]) => ayahs.reduce((n, a) => n + a.replace(/[^\u0621-\u064A\u0671]/g, '').length, 0)
-function fractionBefore(surah: number, ayah: number) {
-  const ar = texts.get(surah)?.ar
-  return ar && ayah > 1 ? lettersIn(ar.slice(0, ayah - 1)) / lettersIn(ar) : 0
-}
 
 const clock = (s: number) => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '')
 
@@ -789,7 +789,7 @@ function renderTime() {
   $('mini-fill').style.width = `${(at / length) * 100 || 0}%`
 }
 
-function loadAudio(surah: number, play: boolean, fraction = 0, whole = false, lead = 0) {
+function loadAudio(surah: number, play: boolean, fraction = 0, whole = false) {
   const reciter = reciterFor(surah, whole)
   const track = reciter && trackFor(reciter, surah)
   if (!track) return
@@ -797,7 +797,6 @@ function loadAudio(surah: number, play: boolean, fraction = 0, whole = false, le
   audioReciter = reciter
   audioFailed = false
   resumeAt = fraction
-  resumeLead = lead
   audio.src = track.url
   if (play) audio.play().catch(() => {})
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: surahName(surah), artist: reciter.name })
@@ -807,22 +806,21 @@ function loadAudio(surah: number, play: boolean, fraction = 0, whole = false, le
 const toggleAudio = () => (audio.paused ? audio.play().catch(() => {}) : audio.pause())
 
 /**
- * ▶ in the top bar starts playing right away, with the mini bar for control: the day's reading
- * from its first ayah to its last, or the surah from the ayah at the top of the page.
+ * ▶ in the top bar starts playing right away, with the mini bar for control. The recordings are
+ * one per surah with no per-ayah timing, so it always plays whole surahs from the start: the one
+ * being read, or each surah of the day's reading in turn.
  */
 function playHere() {
   if (!audio.paused) return audio.pause()
   const here = day ? `day:${day}` : `surah:${pos.surah}`
   if (audioSurah && audioFor === here) return void audio.play().catch(() => {})
   if (day) {
-    const [s1, a1, s2, a2] = plan[day - 1]
+    const [s1, , s2] = plan[day - 1]
     queue = Array.from({ length: s2 - s1 }, (_, i) => s1 + 1 + i)
-    stopAt = a2 < surahs[s2 - 1].ayahCount ? fractionBefore(s2, a2 + 1) : 0
-    loadAudio(s1, true, fractionBefore(s1, a1), true, 4)
+    loadAudio(s1, true, 0, true)
   } else {
     queue = []
-    stopAt = 0
-    loadAudio(pos.surah, true, fractionBefore(pos.surah, pos.ayah), true, 4)
+    loadAudio(pos.surah, true, 0, true)
   }
   audioFor = here
 }
@@ -846,7 +844,6 @@ function stopAudio() {
   audioSurah = 0
   audioFor = ''
   queue = []
-  stopAt = 0
   player.hidden = true
   renderAudio()
 }
@@ -870,7 +867,6 @@ function switchSurah(by: number) {
   // leaving the passage ▶ started: from here on it is plain surah-by-surah listening
   audioFor = ''
   queue = []
-  stopAt = 0
   loadAudio(surah, !audio.paused)
 }
 
@@ -879,18 +875,11 @@ const skip = (seconds: number) => {
 }
 
 audio.addEventListener('loadedmetadata', () => {
-  if (resumeAt) audio.currentTime = Math.max(resumeAt * audio.duration - resumeLead, 0)
+  if (resumeAt) audio.currentTime = resumeAt * audio.duration
   resumeAt = 0
   renderTime()
 })
-audio.addEventListener('timeupdate', () => {
-  renderTime()
-  // the end of the day's reading, with a margin because the place is an estimate
-  if (stopAt && !queue.length && audio.duration && audio.currentTime > stopAt * audio.duration + 8) {
-    stopAt = 0
-    audio.pause()
-  }
-})
+audio.addEventListener('timeupdate', renderTime)
 audio.addEventListener('ended', () => {
   const next = queue.shift()
   if (next) loadAudio(next, true, 0, true)
